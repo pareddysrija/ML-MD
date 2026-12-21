@@ -112,7 +112,7 @@ results_df = results_df.sort_values(
   by="Best F1 Score",
   ascending=False
  )
- print("\n" + "=" * 60)
+print("\n" + "=" * 60)
  print("MODEL COMPARISION")
  print("=" * 60)
  print(
