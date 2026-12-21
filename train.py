@@ -55,7 +55,7 @@ models = {
 #STEP 5:Define hyperparameter grids
 param_grids = {
   "Logistic Regression": {
-     "model__C":[0.1,1,10],
+     "model__C": [0.1,1,10],
       "model__solver": ["liblinear"]
   },
   "KNN": {
@@ -117,7 +117,7 @@ print("MODEL COMPARISION")
 print("=" * 60)
 print(
    results_df[
-     ["Model","Best F1 Score"]
+   ["Model","Best F1 Score"]
    ].to_string(index=False)
  )
 #STEP 8:Select the best model
