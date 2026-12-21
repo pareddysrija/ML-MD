@@ -8,8 +8,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier
-from sklearn.ensemble import
-RandomForestClassifier
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
 from sklearn.metrics import (
    f1_score,
@@ -41,40 +40,40 @@ print("\nTraining samples:",X_train.shape[0])
 print("Testing samples:",X_test.shape[0])
 #STEP 4:Define classification alogorithms
 models = {
-  "Logistic Regression":LogisticRegression(
+  "Logistic Regression": LogisticRegression(
     max_iter=5000
   ),
   "KNN":KNeighborsClassifier(),
-  "Decision Tree":DecisionTreeClassifier(
+  "Decision Tree": DecisionTreeClassifier(
     random_state=42
   ),
-  "Random Forest":RandomForestClassifier(
+  "Random Forest": RandomForestClassifier(
     random_state=42
   ),
   "SVM":SVC()
 }
 #STEP 5:Define hyperparameter grids
 param_grids = {
-  "Logistic Regression":{
+  "Logistic Regression": {
      "model__C":[0.1,1,10],
-      "model__solver":["liblinear"]
+      "model__solver": ["liblinear"]
   },
   "KNN": {
-    "model__n_neighbors":[3,5,7,9],
-    "model__weights":["uniform", "distance"]
+    "model__n_neighbors": [3,5,7,9],
+    "model__weights": ["uniform", "distance"]
   },
   "Decision Tree": {
-     "model__max_depth":[None,3,5,10],
-      "model__min_samples_split":[2,5,10]
+     "model__max_depth": [None,3,5,10],
+      "model__min_samples_split": [2,5,10]
   },
   "Random Forest": {
-    "model__n_estimators":[100,200],
-    "model__max_depth":[None,5,10],
-    "model__min_samples_split":[2,5]
+    "model__n_estimators": [100,200],
+    "model__max_depth": [None,5,10],
+    "model__min_samples_split": [2,5]
   },
   "SVM": {
-    "model__C":["linear","rbf"],
-    "model__gamma":["scale","auto"]
+    "model__C": ["linear","rbf"],
+    "model__gamma": ["scale","auto"]
   }
 }
 #STEP 6:Run GridSearchCV for every algorithm
@@ -95,9 +94,8 @@ for model_name,model in models.items():
     cv=5,
     n_jobs=-1
   )
-  grid_search.fit(X_train,Y_train)
-  best_models[model_name]=
-grid_search.best_estimator_
+  grid_search.fit(X_train, y_train)
+  best_models[model_name]= grid_search.best_estimator_
   results.append({
     "Model": model_name,
     "Best F1 Score": grid_search.best_score_,
@@ -145,10 +143,10 @@ print(
   )
 )
 print("\nConfusion Matrix:")
-print(confusion_matrix(y_test,y_pred))
+print(confusion_matrix(y_test, y_pred))
 #STEP 10:Save the best model
 joblib.dump(best_model, "best_model.joblib")
 print("\nBest model saved successfully!")
-print("Model:",best_model_name)
+print("Model:", best_model_name)
 
 
