@@ -72,7 +72,8 @@ param_grids = {
     "model__min_samples_split": [2,5]
   },
   "SVM": {
-    "model__C": ["linear","rbf"],
+    "model__C": [0.1, 1, 10],
+     "model_kernel": ["linear", "rbf"],
     "model__gamma": ["scale","auto"]
   }
 }
