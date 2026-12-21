@@ -30,7 +30,7 @@ def test_model_prediction(model,sample_data):
 #TEST 3:Check prediction dimensions
 def test_prediction_shape(model,sample_data):
  predictions=model.predict(sample_data)
- assert len(predictions)==len(sample_data):
+ assert len(predictions)==len(sample_data)
 #TEST 4:Check valid prediction labels
 def test_prediction_values(model,sample_data):
  predictions=model.predict(sample_data)
