@@ -25,20 +25,20 @@ def test_model_loads(model):
  assert model is not None
 #TEST 2:Check whether model generates predictions
 def test_model_prediction(model,sample_data):
- predictions=model.predicts(sample_data)
+ predictions = model.predict(sample_data)
  assert predictions is not None
 #TEST 3:Check prediction dimensions
 def test_prediction_shape(model,sample_data):
- predictions=model.predict(sample_data)
+ predictions = model.predict(sample_data)
  assert len(predictions)==len(sample_data)
 #TEST 4:Check valid prediction labels
 def test_prediction_values(model,sample_data):
- predictions=model.predict(sample_data)
+ predictions = model.predict(sample_data)
  assert set(predictions).issubset({0,1})
 #TEST 5:Check prediction probabilities
 def test_prediction_probabilities(model,sample_data):
  probabilities=model.predict_proba(sample_data)
- assert probabilities.shape==(5,2)
+ assert probabilities.shape == (5,2)
  assert np.all(probabilities>=0)
  assert np.all(probabilities<=1)
  assert np.allclose(probabilities.sum(axis=1),1)
