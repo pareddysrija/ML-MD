@@ -14,25 +14,25 @@ def make_prediction(model, input_data):
   return {
     "predictions": result,
     "probabilities": {
-      "malignant":probabilities[0][0],
-      "benign":probabilities[0][1]
+      "malignant": probabilities[0][0],
+      "benign": probabilities[0][1]
     }
   }
 #STEP 3:Run a sample prediction when executed directly
-if__name__=="__main__":
- model=load_model()
- data=load_breast_cancer()
- feature_names=data.feature_names
- sample_input=dict(zip(feature_names,data.data[0]))
+if__name__ == "__main__":
+ model = load_model()
+ data = load_breast_cancer()
+ feature_names = data.feature_names
+ sample_input = dict(zip(feature_names, data.data[0]))
   # Modify a few values for demonstration
- sample_input["mean radius"]=15.0
- sample_input["mean texture"]=18.0
- sample_input["mean perimiter"]=100.0
- input_df=pd.DataFrame(
+ sample_input["mean radius"] = 15.0
+ sample_input["mean texture"] = 18.0
+ sample_input["mean perimiter"] = 100.0
+ input_df = pd.DataFrame(
  [sample_input],
  columns=feature_names
  )
- output=make_prediction(model,input_df)
+ output = make_prediction(model, input_df)
  print("Model loaded successfully!")
  print("\nPrediction:", output["prediction"])
  print("\nPrediction Probabilities:")
