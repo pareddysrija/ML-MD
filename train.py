@@ -73,7 +73,6 @@ param_grids = {
   },
   "SVM": {
     "model__C": [0.1, 1, 10],
-     "model_kernel": ["linear", "rbf"],
     "model__gamma": ["scale","auto"]
   }
 }
