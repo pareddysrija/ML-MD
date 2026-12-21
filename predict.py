@@ -12,11 +12,11 @@ def make_prediction(model, input_data):
   probabilities = model.predict_proba(input_data)
   result = "Malignant" if prediction[0]== 0 else "Benign"
   return {
-    "predictions": result,
-    "probabilities": {
-      "malignant": probabilities[0][0],
-      "benign": probabilities[0][1]
-    }
+   "prediction": result,
+   "probabilities": {
+   "malignant": probabilities[0][0],
+   "benign": probabilities[0][1]
+  }
   }
 #STEP 3:Run a sample prediction when executed directly
 if __name__ == "__main__":
