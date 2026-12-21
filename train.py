@@ -18,7 +18,7 @@ from sklearn.metrics import (
 )
 #STEP 2:Load dataset
 data = load_breast_cancer()
-x = pd.DataFrame(
+X = pd.DataFrame(
   data.data,
   columns=data.feature_names
 )
@@ -29,9 +29,9 @@ print(X.head())
 print("\nTarget values:")
 print(y.value_counts())
 #STEP 3:Split dataset
-X_train,X_test,Y_train,Y_test = train_test_split(
+X_train, X_test, y_train, y_test = train_test_split(
   X,
-  Y,
+  y,
   test_size=0.20,
   random_state=42,
   stratify=y
