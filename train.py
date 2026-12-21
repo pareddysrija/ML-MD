@@ -55,21 +55,21 @@ models = {
 #STEP 5:Define hyperparameter grids
 param_grids = {
   "Logistic Regression": {
-     "model__C": [0.1,1,10],
+     "model__C": [0.1, 1, 10],
       "model__solver": ["liblinear"]
   },
   "KNN": {
-    "model__n_neighbors": [3,5,7,9],
+    "model__n_neighbors": [3, 5, 7, 9],
     "model__weights": ["uniform", "distance"]
   },
   "Decision Tree": {
-     "model__max_depth": [None,3,5,10],
-      "model__min_samples_split": [2,5,10]
+     "model__max_depth": [None,3, 5, 10],
+      "model__min_samples_split": [2, 5, 10]
   },
   "Random Forest": {
-    "model__n_estimators": [100,200],
-    "model__max_depth": [None,5,10],
-    "model__min_samples_split": [2,5]
+    "model__n_estimators": [100, 200],
+    "model__max_depth": [None, 5, 10],
+    "model__min_samples_split": [2, 5]
   },
   "SVM": {
     "model__C": [0.1, 1, 10],
@@ -122,7 +122,7 @@ print(
 #STEP 8:Select the best model
 best_model_name = results_df.iloc[0]["Model"]
 best_model = best_models[best_model_name]
-best_cv_f1 = results_df.iloc[0]["Best F1 Score:"]
+best_cv_f1 = results_df.iloc[0]["Best F1 Score"]
 print("\nBest model based on CV f1-score:")
 print(best_model_name)
 print("\nBest CV F1-score:")
