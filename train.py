@@ -113,9 +113,9 @@ results_df = results_df.sort_values(
   ascending=False
  )
 print("\n" + "=" * 60)
- print("MODEL COMPARISION")
- print("=" * 60)
- print(
+print("MODEL COMPARISION")
+print("=" * 60)
+print(
    results_df[
      ["Model","Best F1 Score"]
    ].to_string(index=False)
